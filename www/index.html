@@ -820,6 +820,7 @@
       <input type="text" id="searchInput" placeholder="Dropzone suchen…" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
       <div class="search-results" id="searchResults"></div>
     </div>
+    <button class="fly-btn" id="flyBtn" type="button" data-i18n="flyBtn" hidden>Selbst fliegen</button>
     <button class="lang-btn map-lang-btn" id="mapLangBtn" title="Switch to English">EN</button>
     <div class="map-fav-cluster">
       <button class="map-menu-btn" id="mapFavBtn" data-i18n-title="favBtnTitle" title="Favoriten">★</button>
@@ -3565,6 +3566,7 @@ document.addEventListener('keydown', (e) => {
 // German is captured live from the DOM (the HTML's own default text) so it never drifts out of
 // sync with what's actually written in the markup; only the English side is hand-maintained here.
 const I18N_EN = {
+  flyBtn: "Fly it yourself",
   headerSub: "Tap the map to set the target point. The pattern rotates automatically with the wind.",
   infoBtnTitle__title: "How is this calculated?",
   helpBtnTitle__title: "User guide",
@@ -3912,5 +3914,6 @@ map.on('resize', resizeWindCanvas);
 // separate, non-window-resize case handled where that transition is defined.
 window.addEventListener('resize', () => map.invalidateSize());
 </script>
+<script src="flymode.js"></script>
 </body>
 </html>

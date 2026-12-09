@@ -9,6 +9,7 @@ A landing pattern simulator for skydivers — plan your downwind/base/final appr
 - Pick any dropzone on the map (or search by name) and set the wind direction/speed
 - Automatically builds a downwind → base → final landing pattern, working backward from the target point
 - Shows the wind-drift correction (crab angle) needed on each leg, color-coded to match the pattern
+- Fly it yourself: steer a canopy through the pattern by hand and see live where you'd land, then compare your turns with the plan
 - Compares three flight paths: no-wind reference, uncorrected (nose held straight), and corrected (crabbed into the wind)
 - Wingload estimator: rough forward speed / sink rate from exit weight and canopy size
 - Reach rings: at a given opening altitude, how far you could be from the pattern's entry point and still reach it at full flight, wind included
@@ -70,6 +71,17 @@ T = (altitude − entry altitude) ÷ sink rate
 
 This assumes the heading can be chosen exactly and instantly — no time is spent turning — so it's a theoretical upper bound, not a recommendation; the actually reachable area is somewhat smaller.
 
+### Fly it yourself
+
+The hand-flown mode (`www/flymode.js`) uses the same airspeed, sink rate, wind and altitude loss per turn as the plan, just applied in small time steps:
+
+```
+position += (airspeed along the nose + wind) × dt
+altitude −= sink rate × dt
+```
+
+Straight legs therefore match the calculated pattern. Turns are the one difference: the plan treats them as instant, while here the canopy turns at an assumed 30°/s, keeps flying and sinking meanwhile, and loses the "altitude loss per turn" on top (in proportion to the angle turned). Turning exactly at the planned altitudes lands roughly 30 m off with the default settings; starting turns slightly early gets closer. There are no brakes and no flare. The planned turns are announced a few seconds ahead and at their planned altitude, and the flight can start anywhere between the entry altitude and the opening altitude.
+
 ### Wingload estimator
 
 ```
@@ -100,13 +112,19 @@ For the interactive version with diagrams and a worked example, tap the **i** bu
 
 ## How it's built
 
-Single-file web app (`www/index.html`) — no build step, no backend. Uses [Leaflet](https://leafletjs.com/) with Esri World Imagery tiles for the map and OpenStreetMap/Nominatim for location search. Settings and favorites are stored locally in the browser (`localStorage`) — nothing is sent to or stored on a server.
+Plain web app — no build step, no backend. Everything is in `www/index.html`, except the hand-flown mode in `www/flymode.js`. Uses [Leaflet](https://leafletjs.com/) with Esri World Imagery tiles for the map and OpenStreetMap/Nominatim for location search. Settings and favorites are stored locally in the browser (`localStorage`) — nothing is sent to or stored on a server.
 
-The same file is wrapped as a native Android app via [Capacitor](https://capacitorjs.com/) (see `android/`).
+The same files are wrapped as a native Android app via [Capacitor](https://capacitorjs.com/) (see `android/`).
 
 ## Running locally
 
 Just open `www/index.html` in a browser, or serve the `www/` folder with any static file server.
+
+To check the hand-flown mode against the app's own calculation (needs only Node):
+
+```bash
+node tests/flymode.test.js
+```
 
 ## Building the Android app
 

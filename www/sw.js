@@ -1,6 +1,6 @@
 const SHELL_CACHE = 'targetmate-shell-v1';
 const TILE_CACHE = 'targetmate-tiles-v1';
-const SHELL_ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const SHELL_ASSETS = ['./index.html', './flymode.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)));
